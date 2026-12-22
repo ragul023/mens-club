@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --mc-white: #ffffff;
+  --mc-stone: #f3f2ee;
+  --mc-alabaster: #efede8;
+  --mc-card: #f3f3f1;
+  --mc-ink: #141414;
+  --mc-muted: #8a8a86;
+  --mc-border: #e5e5e3;
+  --mc-obsidian: #0d0d0d;
+  --mc-footer: #0a0a0a;
+  --mc-crimson: #c82333;
+  --mc-gold: #c59b4e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--mc-white);
+  --color-foreground: var(--mc-ink);
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-tamil: var(--font-tamil), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--mc-white);
+  color: var(--mc-ink);
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--mc-white);
+  color: var(--mc-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #141414;
+  color: #f3f2ee;
+}
+
+/* Editorial serif utility */
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Tracked-out uppercase utility sans */
+.font-ui-label {
+  font-family: var(--font-jakarta), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Subtle film/grain texture for dark obsidian footer & frames */
+.bg-tactile-dark {
+  background-color: #0a0a0a;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.045), transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+}
+
+/* Hide scrollbars cleanly for horizontal editorial strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
